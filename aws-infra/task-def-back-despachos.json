@@ -1,0 +1,32 @@
+{
+  "family": "innovatech-back-despachos-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::815427406831:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "innovatech-back-despachos",
+      "image": "815427406831.dkr.ecr.us-east-1.amazonaws.com/innovatech-back-despachos:latest",
+      "portMappings": [{ "containerPort": 8081, "protocol": "tcp" }],
+      "essential": true,
+      "environment": [
+        { "name": "DB_ENDPOINT", "value": "REEMPLAZAR_CON_ENDPOINT_RDS" },
+        { "name": "DB_PORT", "value": "3306" },
+        { "name": "DB_NAME", "value": "despachos_db" },
+        { "name": "DB_USERNAME", "value": "REEMPLAZAR_USUARIO" },
+        { "name": "DB_PASSWORD", "value": "REEMPLAZAR_PASSWORD" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/innovatech-back-despachos",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
